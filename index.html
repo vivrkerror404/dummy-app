@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch Instagram Story</title>
+</head>
+<body>
+
+<button id="fetchStoryBtn">Fetch Instagram Story</button>
+<pre id="storyResult"></pre>
+
+<script>
+document.getElementById('fetchStoryBtn').addEventListener('click', async () => {
+    const apiUrl = 'https://apihut.in/api/download/videos';
+    const apiKey = '3233411d-aa9f-47c0-bc15-c00ac7204305'; // your API Key
+    const instaUserId = 'rollsroycecars'; // Instagram user ID
+
+    const requestBody = {
+        type: 'insta_story',
+        user_id: instaUserId
+    };
+
+    try {
+        const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Avatar-Key': apiKey
+            },
+            body: JSON.stringify(requestBody)
+        });
+
+        const data = await response.json();
+        document.getElementById('storyResult').textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        document.getElementById('storyResult').textContent = 'Error fetching story. Check console.';
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>
